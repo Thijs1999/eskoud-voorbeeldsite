@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<title>Eskoud Koeltechniek: voorbeeld van de website</title>
+<meta name="claude:search" content="Voorbeeld van een website van één pagina voor een aircobedrijf. Bezoekers lezen wat het bedrijf doet, bekijken foto's van het werk en vullen een aanvraagformulier in. Lichtblauw en donkerblauw, met een vast menu bovenaan. Concept, het formulier verstuurt niets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+form input[type=text],form input[type=tel],form input[type=email],form textarea{background:#fff!important;color:#0B1B3A!important;-webkit-appearance:none;appearance:none}
+form input:-webkit-autofill,form textarea:-webkit-autofill{-webkit-box-shadow:0 0 0 1000px #fff inset!important;-webkit-text-fill-color:#0B1B3A!important}
+body{margin:0;background:#fff}
+*{-webkit-tap-highlight-color:transparent}
+.d{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#FFD84D;color:#0B1B3A;font:600 11px/1 'Instrument Sans',system-ui,sans-serif;padding:6px 9px;border-radius:4px}
+.hl{background:#FFD84D;color:#0B1B3A;padding:1px 6px;border-radius:3px}
+.btn-l,.btn-d{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:12px;font:600 16px/1 'Instrument Sans',system-ui,sans-serif;text-decoration:none;box-sizing:border-box;border:1.5px solid transparent;transition:background .2s,transform .2s,box-shadow .2s}
+.btn-l{background:#fff;color:#0A297C}.btn-l:hover{background:#A8DCF5;transform:translateY(-2px)}
+.btn-d{background:#0A297C;color:#fff}.btn-d:hover{background:#14397A;transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(10,41,124,.6)}
+.btn-d:active,.btn-l:active{transform:translateY(0)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1F8FD6;outline-offset:2px}
+.concept{font-family:'Instrument Sans',system-ui,sans-serif}
+.top{position:sticky;top:0;z-index:50;background:rgba(232,244,252,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-family:'Instrument Sans',system-ui,sans-serif;transition:background .25s,box-shadow .25s}
+.top.vast{background:rgba(255,255,255,.96);box-shadow:0 1px 0 #D5DDE8,0 12px 24px -20px rgba(10,41,124,.4)}
+.top-in{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.logo{display:block;background:#fff;padding:6px 10px;border-radius:6px}.logo img{height:40px;width:auto;display:block}
+.nav-links{display:flex;gap:28px;font-size:15px;font-weight:500;align-items:center}
+.nav-links a{color:#0A297C;text-decoration:none;position:relative;padding:6px 0}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#1F8FD6;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links a:hover::after,.nav-links a.actief::after{transform:scaleX(1)}
+.top-cta{min-height:44px;padding:0 18px;font-size:15px}
+.burger{display:none;width:44px;height:44px;border:0;background:transparent;padding:10px;cursor:pointer;flex-direction:column;justify-content:space-between}
+.burger span{display:block;height:2.5px;background:#0A297C;border-radius:2px;transition:transform .25s,opacity .2s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(10.5px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-10.5px) rotate(-45deg)}
+.slogan{margin:0 0 14px;font-size:15px;font-weight:600;color:#1F8FD6}
+.svc{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1.5fr);gap:12px 40px;padding:30px 0;border-bottom:1px solid #C9D4E3;align-items:center}
+.svc img{transition:transform .5s}.svc:hover img{transform:scale(1.03)}
+.keuze{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:1.5px solid #AEBBD0;border-radius:12px;font-size:16px;box-sizing:border-box;cursor:pointer;transition:background .2s,border-color .2s}
+.keuze:has(input:checked){border:2px solid #0A297C;background:#EAF1FB;font-weight:600}
+.keuze input{accent-color:#0A297C;width:18px;height:18px;margin:0}
+form input,form textarea{transition:border-color .2s,box-shadow .2s}
+form input:focus,form textarea:focus{border-color:#0A297C!important;box-shadow:0 0 0 4px rgba(31,143,214,.18);outline:0}
+.fout{border-color:#C0392B!important}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:232px;gap:16px}
+.gal .big{grid-column:span 2;grid-row:span 2}
+.gal figure{cursor:zoom-in}.gal figure img{transition:transform .6s}.gal figure:hover img{transform:scale(1.05)}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(7,26,59,.9);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;transition:opacity .25s}
+.lb[hidden]{display:none}.lb.open{opacity:1}
+.lb figure{margin:0;max-width:min(1000px,100%);transform:scale(.96);transition:transform .25s}.lb.open figure{transform:none}
+.lb img{max-width:100%;max-height:80vh;border-radius:14px;display:block;margin:0 auto}
+.lb figcaption{color:#fff;font:600 16px/1.4 'Instrument Sans',system-ui,sans-serif;text-align:center;margin-top:14px}
+.lb-x{position:absolute;top:14px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0A297C;font-size:28px;line-height:1;cursor:pointer}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes op{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+#top>div:first-child>*{animation:op .8s cubic-bezier(.2,.7,.2,1) both}
+#top>div:first-child>*:nth-child(2){animation-delay:.08s}#top>div:first-child>*:nth-child(3){animation-delay:.16s}#top>div:first-child>*:nth-child(4){animation-delay:.24s}
+#top>form{animation:op .9s .2s cubic-bezier(.2,.7,.2,1) both}
+@media (max-width:980px){
+ .burger{display:flex}.top-cta{display:none}
+ .nav-links{position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 16px;box-shadow:0 20px 30px -20px rgba(10,41,124,.45);display:none}
+ .nav-links.open{display:flex;animation:op .25s both}
+ .nav-links a{padding:14px 4px;border-bottom:1px solid #E3EAF2;font-size:17px}.nav-links a::after{display:none}
+ .top{background:rgba(255,255,255,.96)}
+}
+@media (max-width:820px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:200px}.svc{grid-template-columns:180px minmax(0,1fr);}.svc>:nth-child(3){grid-column:2}}
+@media (max-width:560px){
+ .gal{grid-template-columns:minmax(0,1fr);grid-auto-rows:260px}.gal .big{grid-column:auto;grid-row:auto}
+ .svc{grid-template-columns:minmax(0,1fr);gap:14px 0}.svc>:nth-child(3){grid-column:auto}.svc img,.svc>div:first-child{aspect-ratio:16/10!important}
+ .top-in{padding:0 20px;min-height:66px}.logo img{height:34px}
+ section>div,footer>div{padding-left:20px!important;padding-right:20px!important}
+ section[style*="padding:80px 0"]{padding:56px 0!important}
+ #aanvraag{padding:22px!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+.concept{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:center}
+.kleur{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.kleur button{font:600 13px/1 'Instrument Sans',system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1.5px solid #0B1B3A;background:transparent;color:#0B1B3A;cursor:pointer;transition:background .2s,color .2s}
+.kleur button[aria-pressed=true]{background:#0B1B3A;color:#fff}
+#hero,footer,.top,#hero h1,#hero p{transition:background .35s,color .35s}
+body.donker #hero{background:#0A297C!important;color:#fff!important}
+body.donker #hero h1{color:#fff!important}
+body.donker #top>div:first-child p{color:#C9D6EC!important}
+body.donker #top>div:first-child a{color:#fff!important}
+body.donker #top>div:first-child .slogan{color:#A8DCF5!important}
+body.donker #aanvraag{border-color:transparent!important;box-shadow:0 30px 60px -30px rgba(0,0,0,.55)!important}
+body.donker footer{background:#071A3B!important;color:#B7C5DE!important;border-top:0!important}
+body.donker footer a{color:#fff!important}
+body.donker footer img{background:#fff;padding:6px 10px;border-radius:6px;box-sizing:content-box}
+/* thema: rest van de pagina kleurt mee */
+section h2{color:#0A297C}
+body.donker #contact h2,body.donker #werkwijze h2{color:#fff}
+section,#contact h2,#contact p,#werkwijze h2,#werkwijze p,.gal figcaption{transition:background .35s,color .35s,border-color .35s}
+body:not(.donker) #contact{background:#E8F4FC!important;color:#0B1B3A!important}
+body:not(.donker) #contact h2{color:#0A297C}
+body:not(.donker) #contact p{color:#33415C!important}
+body:not(.donker) #contact p a{color:#0A297C!important}
+body:not(.donker) #contact .btn-l{background:#0A297C;color:#fff}
+body:not(.donker) #contact .btn-l:hover{background:#14397A}
+body:not(.donker) .gal figcaption{background:rgba(255,255,255,.92)!important;color:#0A297C!important}
+body.donker #diensten,body.donker #andre,body.donker #merk,body.donker #erkenningen{background:#EEF1F6!important}
+body.donker section[aria-label="Vertrouwen"]{background:#071A3B!important;border-bottom-color:#071A3B!important;color:#fff}
+body.donker section[aria-label="Vertrouwen"] div[style*="color:#4B5B78"]{color:#B7C5DE!important}
+body.donker #werkwijze{background:#0A297C!important;color:#fff}
+body.donker #werkwijze h2{color:#fff}
+body.donker #werkwijze li{border-top-color:rgba(255,255,255,.4)!important}
+body.donker #werkwijze li>div.d{color:#A8DCF5!important}
+body.donker #werkwijze li p{color:#fff!important}
+body.donker .gal figcaption{background:rgba(7,26,59,.9)!important}
+body.donker .keuze:has(input:checked){background:#E6EAF2}
+@media (min-width:981px){
+ body.donker .top:not(.vast){background:rgba(10,41,124,.94)}
+ body.donker .top:not(.vast) .nav-links a{color:#fff}
+ body.donker .top:not(.vast) .nav-links a::after{background:#A8DCF5}
+ body.donker .top:not(.vast) .top-cta{background:#fff;color:#0A297C}
+}
+</style>
+</head>
+<body class="donker">
+<div class="concept" style="background:#FFD84D;color:#0B1B3A;text-align:center;font-size:14px;font-weight:600;padding:10px 20px"><span>Concept. De gele stukken vullen we samen in.</span><span class="kleur" role="group" aria-label="Kleur kiezen">Kleur: <button type="button" data-k="licht" aria-pressed="false">Licht</button><button type="button" data-k="donker" aria-pressed="true">Donkerblauw</button></span></div>
+<header class="top" id="kop"><div class="top-in">
+  <a href="#top" aria-label="Eskoud Koeltechniek, naar boven" class="logo"><img src="img/logo.png" alt="Eskoud Koeltechniek"></a>
+  <nav class="nav-links" id="menu">
+    <a href="#diensten">Wat ik doe</a><a href="#werk">Werk</a><a href="#andre">Over André</a><a href="#werkwijze">Zo gaat het</a><a href="#merk">Merken</a><a href="#reviews">Reviews</a><a href="#aanvraag">Contact</a>
+  </nav>
+  <a href="#aanvraag" class="btn-d top-cta">Stuur een aanvraag</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div></header>
+<div style="font-family:'Instrument Sans',system-ui,sans-serif;color:#0B1B3A;background:#fff;font-size:17px;line-height:1.55">
+
+
+
+<!-- ================= HERO ================= -->
+<section id="hero" style="background:#E8F4FC;color:#0B1B3A;position:relative;overflow:hidden">
+
+  <div style="position:relative;max-width:1200px;margin:0 auto;padding:0 32px">
+    <!-- header -->
+    
+
+    <!-- hero body -->
+    <div id="top" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:28px 0 64px">
+      <div style="flex:1 1 480px;min-width:0">
+        <p class="slogan">Frisse wind in koeltechniek</p><h1 class="d" style="margin:0;color:#0A297C;font-weight:700;font-size:clamp(42px,5.6vw,80px);line-height:1.0;letter-spacing:-.025em;text-wrap:balance">Airco of koeling nodig? Vraag het André.</h1>
+        <p style="margin:28px 0 0;max-width:520px;font-size:20px;line-height:1.5;color:#33415C;text-wrap:pretty">Ik ben André van Es en zit al 27 jaar in het vak. Ik plaats airco’s bij mensen thuis en bouw koel- en vriesinstallaties voor bedrijven in Apeldoorn. Ik doe het werk zelf, dus u heeft steeds met mij te maken.</p>
+      </div>
+
+      <form id="aanvraag" novalidate style="scroll-margin-top:110px;flex:1 1 440px;min-width:0;max-width:580px;background:#fff;color:#0B1B3A;border-radius:22px;padding:30px 32px;box-sizing:border-box;display:grid;gap:16px;border:1px solid #CFE0EE;box-shadow:0 24px 48px -32px rgba(10,41,124,.35)">
+      <div class="d" style="font-weight:700;font-size:28px;line-height:1.1">Stuur een aanvraag</div>
+      <div style="display:grid;gap:8px"><label for="toel" style="font-weight:600;font-size:17px">Wat wilt u laten installeren, of wat werkt er niet?</label><textarea id="toel" rows="3" required="" style="border:1.5px solid #AEBBD0;border-radius:12px;padding:12px 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%;resize:vertical"></textarea></div>
+      <fieldset style="border:0;margin:0;padding:0;min-width:0">
+        <legend style="font-weight:600;font-size:15px;padding:0;margin-bottom:10px">Voor wie?</legend>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <label class="keuze"><input type="radio" name="wie" checked="" style="accent-color:#0A297C;width:18px;height:18px;margin:0">Particulier</label>
+          <label class="keuze"><input type="radio" name="wie" style="accent-color:#0A297C;width:18px;height:18px;margin:0">Bedrijf</label>
+        </div>
+      </fieldset>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:18px">
+        <div style="display:grid;gap:8px"><label for="naam" style="font-weight:600;font-size:15px">Naam</label><input id="naam" type="text" required="" style="height:50px;border:1.5px solid #AEBBD0;border-radius:12px;padding:0 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%"></div>
+        <div style="display:grid;gap:8px"><label for="plaats" style="font-weight:600;font-size:15px">Plaats</label><input id="plaats" type="text" required="" style="height:50px;border:1.5px solid #AEBBD0;border-radius:12px;padding:0 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%"></div>
+        <div style="display:grid;gap:8px"><label for="tel" style="font-weight:600;font-size:15px">Telefoon</label><input id="tel" type="tel" style="height:50px;border:1.5px solid #AEBBD0;border-radius:12px;padding:0 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%"></div>
+        <div style="display:grid;gap:8px"><label for="mail" style="font-weight:600;font-size:15px">E-mail</label><input id="mail" type="email" style="height:50px;border:1.5px solid #AEBBD0;border-radius:12px;padding:0 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%"></div>
+      </div>
+      <button type="submit" class="btn-d" style="width:100%;cursor:pointer;font-size:17px;min-height:56px">Verstuur</button>
+      <p id="fmelding" role="status" style="margin:0;font-size:14px;color:#4B5B78;text-align:center">Ik bel u zelf terug.</p>
+    </form>
+    </div>
+  </div><section id="diensten" style="background:#F2F8FC;padding:80px 0;color:#0B1B3A">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px">
+    <div style="display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;margin-bottom:48px">
+      <div>
+        <h2 class="d" style="margin:0;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.02em">Wat ik doe</h2>
+      </div>
+          </div>
+
+    <div style="border-top:2px solid #0A297C">
+      <div class="svc">
+        <img src="img/platdak-woning.jpg" alt="Buitenunit van een airco op een plat dak bij een woning" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 55%;border-radius:12px;display:block">
+        <div class="d" style="font-weight:700;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.015em">Airco plaatsen</div>
+        <div style="color:#33415C;max-width:560px">Een nieuwe airco in huis of in uw pand. Ik denk mee over welke past en waar hij komt te hangen, en ik hang hem zelf op.</div>
+      </div>
+      <div class="svc">
+        <img src="img/koelcel.jpg" alt="Koelcel met zes deuren in een bedrijfskeuken" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 60%;border-radius:12px;display:block">
+        <div class="d" style="font-weight:700;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.015em">Koel- en vriesinstallaties</div>
+        <div style="color:#33415C;max-width:560px">Voor bedrijven doe ik ook het grotere werk: koelcellen, vriescellen en complete installaties. <span class="hl">[Voor wat voor bedrijven werk je, en wat is het grootste dat je hebt gebouwd?]</span></div>
+      </div>
+      <div class="svc">
+        <div style="aspect-ratio:4/3;border:1.5px dashed #8EA0BD;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;box-sizing:border-box;font-size:14px"><span class="hl">[foto van onderhoud]</span></div>
+        <div class="d" style="font-weight:700;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.015em">Onderhoud</div>
+        <div style="color:#33415C;max-width:560px">Een airco die elk jaar wordt nagekeken en schoongemaakt, blijft zuinig en gaat langer mee. <span class="hl">[onderhoudscontract?]</span></div>
+      </div>
+      <div class="svc">
+        <img src="img/storing.jpg" alt="Buitenunit die open ligt voor reparatie, met gereedschap ernaast" style="width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 40%;border-radius:12px;display:block">
+        <div class="d" style="font-weight:700;font-size:clamp(26px,2.6vw,34px);letter-spacing:-.015em">Storing</div>
+        <div style="color:#33415C;max-width:560px">Doet de airco het niet, lekt hij of maakt hij lawaai? Laat het weten, dan kom ik kijken.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</section>
+
+<!-- ================= VERTROUWEN ================= -->
+<section aria-label="Vertrouwen" style="background:#fff;border-bottom:1px solid #D5DDE8">
+  <div style="max-width:1200px;margin:0 auto;padding:44px 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:32px 40px">
+    <div><div class="d" style="font-weight:700;font-size:19px;line-height:1.2">U heeft met mij te maken</div><div style="font-size:15px;color:#4B5B78;margin-top:4px">Ik geef het advies, ik hang de airco op en u belt mij als er iets is.</div></div>
+    <div><div class="d" style="font-weight:700;font-size:19px;line-height:1.2">Thuis en zakelijk</div><div style="font-size:15px;color:#4B5B78;margin-top:4px">Een airco thuis of een koel- of vriesinstallatie voor uw bedrijf.</div></div>
+    <div><div class="d" style="font-weight:700;font-size:19px;line-height:1.2">Eerst de prijs, dan het werk</div><div style="font-size:15px;color:#4B5B78;margin-top:4px">U krijgt vooraf een prijs voor uw situatie.</div></div>
+    <div><div class="d" style="font-weight:700;font-size:19px;line-height:1.2">Reviews van klanten</div><div style="font-size:15px;color:#4B5B78;margin-top:4px"><a href="#reviews" style="color:inherit">Lees ze, of schrijf er zelf een.</a></div></div>
+  </div>
+</section>
+
+<!-- ================= WERKZAAMHEDEN ================= -->
+
+
+<!-- ================= MIJN WERK ================= -->
+<section id="werk" style="background:#fff;padding:80px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px">
+    <div style="display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:48px">
+      <div>
+        <h2 class="d" style="margin:0;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.02em">Werk dat ik heb gemaakt</h2>
+      </div>
+    </div>
+
+    <div class="gal">
+      <figure class="big" style="margin:0;position:relative;border-radius:18px;overflow:hidden;background-color:#CDE6F6"><img src="img/platdak-leien.jpg" alt="Buitenunit op een plat dak, onder een leien dak" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:9px 14px;font-size:14px;font-weight:600;color:#fff;background:rgba(10,41,124,.88)">Buitenunit op een plat dak</figcaption></figure>
+      <figure class="" style="margin:0;position:relative;border-radius:18px;overflow:hidden;background-color:#CDE6F6"><img src="img/gevel.jpg" alt="Buitenunit op een console aan een zijgevel" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 55%"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:9px 14px;font-size:14px;font-weight:600;color:#fff;background:rgba(10,41,124,.88)">Buitenunit aan de gevel</figcaption></figure>
+      <figure class="" style="margin:0;position:relative;border-radius:18px;overflow:hidden;background-color:#CDE6F6"><img src="img/boring.jpg" alt="Boormachine aan de wand in een woonkamer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:9px 14px;font-size:14px;font-weight:600;color:#fff;background:rgba(10,41,124,.88)">Gat boren voor de leiding</figcaption></figure>
+      <figure class="" style="margin:0;position:relative;border-radius:18px;overflow:hidden;background-color:#CDE6F6"><img src="img/vrachtwagen.jpg" alt="Buitenunit ingebouwd in de opbouw van een vrachtwagen" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 75%"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:9px 14px;font-size:14px;font-weight:600;color:#fff;background:rgba(10,41,124,.88)">Airco in een vrachtwagen</figcaption></figure>
+      <figure class="" style="margin:0;position:relative;border-radius:18px;overflow:hidden;background-color:#CDE6F6"><img src="img/doorvoer.jpg" alt="Ronde doorvoer en rooster in een houten gevel" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%"><figcaption style="position:absolute;left:0;right:0;bottom:0;padding:9px 14px;font-size:14px;font-weight:600;color:#fff;background:rgba(10,41,124,.88)">Doorvoer in de gevel <span class="hl">[klopt dit?]</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANDRÉ ================= -->
+<section id="andre" style="background:#F2F8FC;padding:80px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;gap:64px;align-items:center">
+    <div style="flex:1 1 360px;min-width:0;max-width:480px">
+      <div style="aspect-ratio:1/1;border-radius:22px;position:relative;overflow:hidden;background-color:#CDE6F6"><img src="img/bus.jpg" alt="De bus van Eskoud Koeltechniek" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 88%"></div>
+      <p style="margin:12px 0 0;font-size:14px"><span class="hl">[Foto van jezelf erbij?]</span></p>
+    </div>
+    <div style="flex:1 1 440px;min-width:0">
+      <h2 class="d" style="margin:0;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.02em">Over André</h2>
+      <p style="margin:28px 0 0;font-size:20px;line-height:1.55;color:#1B2B4A;max-width:560px;text-wrap:pretty">Eskoud Koeltechniek is mijn eigen bedrijf. Ik doe het werk zelf, van het eerste gesprek tot de airco hangt.</p>
+      <dl style="margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:20px 28px;max-width:600px">
+        <div style="border-top:2px solid #0A297C;padding-top:14px"><dt style="font-size:14px;color:#4B5B78">Actief in het vak</dt><dd class="d" style="margin:6px 0 0;font-weight:700;font-size:30px;line-height:1.1">27 jaar</dd></div>
+        <div style="border-top:2px solid #0A297C;padding-top:14px"><dt style="font-size:14px;color:#4B5B78">Eigen zaak sinds</dt><dd class="d" style="margin:6px 0 0;font-weight:700;font-size:30px;line-height:1.1">2020</dd></div>
+      </dl>
+      <p style="margin:24px 0 0;font-size:17px;color:#33415C;max-width:560px"><span class="hl">[Waarom je voor jezelf begon, in je eigen woorden.]</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WERKWIJZE ================= -->
+<section id="werkwijze" style="background:#fff;padding:80px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px">
+    <div style="display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:56px">
+      <div>
+        <h2 class="d" style="margin:0;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.02em">Zo gaat het</h2>
+      </div>
+    </div>
+    <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:40px 32px">
+      <li style="border-top:2px solid #0A297C;padding-top:20px"><div class="d" style="font-weight:700;font-size:44px;line-height:1;color:#1F8FD6">1</div><p style="margin:14px 0 0;color:#1B2B4A;font-size:19px">U stuurt een aanvraag.</p></li>
+      <li style="border-top:2px solid #0A297C;padding-top:20px"><div class="d" style="font-weight:700;font-size:44px;line-height:1;color:#1F8FD6">2</div><p style="margin:14px 0 0;color:#1B2B4A;font-size:19px">Ik bel u binnen <span class="hl">[termijn]</span> terug.</p></li>
+      <li style="border-top:2px solid #0A297C;padding-top:20px"><div class="d" style="font-weight:700;font-size:44px;line-height:1;color:#1F8FD6">3</div><p style="margin:14px 0 0;color:#1B2B4A;font-size:19px">We bespreken wat u nodig heeft en u krijgt een prijs.</p></li>
+      <li style="border-top:2px solid #0A297C;padding-top:20px"><div class="d" style="font-weight:700;font-size:44px;line-height:1;color:#1F8FD6">4</div><p style="margin:14px 0 0;color:#1B2B4A;font-size:19px">Ik kom de airco plaatsen. Daarna kunt u mij blijven bellen.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= MERK ================= -->
+<section id="merk" style="background:#F2F8FC;padding:80px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;gap:56px 72px;align-items:flex-start">
+    <div style="flex:1 1 400px;min-width:0">
+      <h2 class="d" style="margin:0;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance">Met welke merken ik werk</h2>
+      <p style="margin:24px 0 0;font-size:19px;color:#33415C;max-width:460px;text-wrap:pretty">Ik werk met <span class="hl">[2 merken]</span>. <span class="hl">[Waarom deze twee, in je eigen woorden.]</span></p>
+      <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><div data-picture-slot="contain" style="width:160px;height:84px;border:1.5px dashed #8EA0BD;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;color:#0A297C;box-sizing:border-box">Logo merk 1</div><div data-picture-slot="contain" style="width:160px;height:84px;border:1.5px dashed #8EA0BD;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;color:#0A297C;box-sizing:border-box">Logo merk 2</div></div>
+    </div>
+    <ol style="flex:1 1 480px;min-width:0;list-style:none;margin:0;padding:0;border-top:2px solid #0A297C">
+      <li style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 24px;padding:24px 0;border-bottom:1px solid #C9D4E3;align-items:baseline"><div class="d" style="font-weight:700;font-size:24px;line-height:1.15">Eén ruimte</div><div style="color:#33415C">Een woonkamer, slaapkamer of kantoor.</div></li>
+      <li style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 24px;padding:24px 0;border-bottom:1px solid #C9D4E3;align-items:baseline"><div class="d" style="font-weight:700;font-size:24px;line-height:1.15">Meerdere ruimtes</div><div style="color:#33415C">Meer binnenunits op één buitenunit.</div></li>
+      <li style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 24px;padding:24px 0;border-bottom:1px solid #C9D4E3;align-items:baseline"><div class="d" style="font-weight:700;font-size:24px;line-height:1.15">Bedrijfspand</div><div style="color:#33415C">Winkel, kantoor of werkplaats.</div></li>
+      <li style="padding:24px 0 0;color:#4B5B78;font-size:16px">Een prijslijst staat hier niet, want elke ruimte is anders. U krijgt een prijs voor uw situatie.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= ERKENNINGEN ================= -->
+<section id="erkenningen" style="background:#F2F8FC;padding:80px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;gap:48px 72px;align-items:flex-start">
+    <div style="flex:1 1 380px;min-width:0">
+      <h2 class="d" style="margin:0;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance">Papieren op orde</h2>
+      <p style="margin:24px 0 0;font-size:19px;color:#33415C;max-width:460px;text-wrap:pretty">Voor het werken met koudemiddel is een F-gassencertificaat verplicht. Dat heb ik.</p>
+    </div>
+    <div style="flex:1 1 520px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px">
+      <div style="background:#fff;border:1px solid #D5DDE8;border-radius:18px;padding:24px;display:grid;gap:16px;align-content:start">
+        <div style="height:88px;border:1.5px dashed #8EA0BD;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0A297C" class="d">[Logo STEK]</div>
+        <div><div class="d" style="font-weight:700;font-size:21px;line-height:1.2">F-gassencertificaat</div><p style="margin:8px 0 0;font-size:15px;color:#4B5B78"><span class="hl">[Certificaatnummer]</span> · geldig t/m <span class="hl">[datum]</span></p></div>
+      </div>
+      <div style="background:#fff;border:1px solid #D5DDE8;border-radius:18px;padding:24px;display:grid;gap:16px;align-content:start">
+        <div style="height:88px;border:1.5px dashed #8EA0BD;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0A297C" class="d">[Logo]</div>
+        <div><div class="d" style="font-weight:700;font-size:21px;line-height:1.2"><span class="hl">[Andere aansluiting]</span></div><p style="margin:8px 0 0;font-size:15px;color:#4B5B78"><span class="hl">[Korte omschrijving]</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section id="reviews" style="background:#fff;color:#0B1B3A;padding:80px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;gap:48px 72px;align-items:flex-start">
+    <div style="flex:1 1 380px;min-width:0">
+      <h2 class="d" style="margin:0;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance">Wat klanten zeggen</h2>
+      <div id="reviewlijst" style="display:grid;gap:0;margin-top:24px;max-width:520px"></div>
+      <p id="geenreviews" style="margin:24px 0 0;font-size:19px;color:#33415C;max-width:460px;text-wrap:pretty"><span class="hl">[Hier komen de reviews van klanten. Er staan er nu nog geen.]</span></p>
+      <p style="margin:16px 0 0;font-size:19px;color:#33415C;max-width:460px;text-wrap:pretty">Heb ik bij u gewerkt? Dan lees ik graag hoe het is bevallen.</p>
+      <p style="margin:20px 0 0;font-size:15px"><a href="#beheer" id="naarbeheer" class="hl" style="color:#0B1B3A">Voorbeeld: zo keurt André een review goed</a></p>
+    </div>
+    <form id="reviewform" novalidate style="flex:1 1 440px;min-width:0;max-width:580px;background:#fff;border:1px solid #D5DDE8;border-radius:18px;padding:28px 30px;box-sizing:border-box;display:grid;gap:16px">
+      <div class="d" style="font-weight:700;font-size:24px;line-height:1.2">Schrijf een review</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:18px">
+        <div style="display:grid;gap:8px"><label for="rnaam" style="font-weight:600;font-size:15px">Naam</label><input id="rnaam" type="text" style="height:50px;border:1.5px solid #AEBBD0;border-radius:12px;padding:0 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%"></div>
+        <div style="display:grid;gap:8px"><label for="rplaats" style="font-weight:600;font-size:15px">Plaats</label><input id="rplaats" type="text" style="height:50px;border:1.5px solid #AEBBD0;border-radius:12px;padding:0 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%"></div>
+      </div>
+      <fieldset style="border:0;margin:0;padding:0;min-width:0"><legend style="font-weight:600;font-size:15px;padding:0;margin-bottom:10px">Hoeveel sterren?</legend><div style="display:flex;flex-wrap:wrap;gap:10px"><label class="keuze"><input type="radio" name="rster" value="1" style="accent-color:#0A297C;width:18px;height:18px;margin:0">1</label><label class="keuze"><input type="radio" name="rster" value="2" style="accent-color:#0A297C;width:18px;height:18px;margin:0">2</label><label class="keuze"><input type="radio" name="rster" value="3" style="accent-color:#0A297C;width:18px;height:18px;margin:0">3</label><label class="keuze"><input type="radio" name="rster" value="4" style="accent-color:#0A297C;width:18px;height:18px;margin:0">4</label><label class="keuze"><input type="radio" name="rster" value="5" checked style="accent-color:#0A297C;width:18px;height:18px;margin:0">5</label></div></fieldset>
+      <div style="display:grid;gap:8px"><label for="rtekst" style="font-weight:600;font-size:15px">Uw review</label><textarea id="rtekst" rows="4" style="border:1.5px solid #AEBBD0;border-radius:12px;padding:12px 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%;resize:vertical"></textarea></div>
+      <button type="submit" style="height:54px;border:0;border-radius:12px;background:#0A297C;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer">Plaats review</button>
+      <p id="rmelding" style="margin:0;font-size:14px;color:#4B5B78;text-align:center">Uw review komt op de site nadat ik hem heb gelezen.</p>
+    </form>
+  </div>
+</section>
+
+<section id="beheer" hidden style="background:#FFF7D6;color:#0B1B3A;padding:64px 0;scroll-margin-top:90px">
+  <div style="max-width:820px;margin:0 auto;padding:0 32px">
+    <h2 class="d" style="margin:0;font-weight:700;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.02em">Reviews goedkeuren</h2>
+    <p style="margin:16px 0 0;font-size:17px;color:#33415C"><span class="hl">Dit ziet een bezoeker niet. Alleen André komt hier, via de knop in de mail die hij bij elke nieuwe review krijgt.</span></p>
+    <div id="beheerlijst" style="margin-top:28px;display:grid;gap:14px"></div>
+    <p style="margin:24px 0 0;font-size:15px"><a href="#reviews" id="beheerdicht" style="color:#0A297C;font-weight:600">Terug naar de site</a></p>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" style="background:#0A297C;color:#fff;padding:72px 0;position:relative;overflow:hidden">
+  <div style="position:relative;max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;gap:40px 72px;align-items:center">
+    <div style="flex:1 1 380px;min-width:0">
+      <h2 class="d" style="margin:0;font-weight:700;font-size:clamp(34px,4vw,54px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance">Stuur een aanvraag</h2>
+      <p style="margin:24px 0 0;font-size:20px;color:#C9D6EC;max-width:460px;text-wrap:pretty">Vul het formulier bovenaan in, dan bel ik u terug. Mailen kan ook.</p>
+    </div>
+    <div style="flex:1 1 380px;min-width:0;max-width:520px;display:grid;gap:18px;justify-items:start">
+      <a class="btn-l" href="#aanvraag">Naar het formulier</a>
+      <p style="margin:0;font-size:17px;color:#C9D6EC"><a href="mailto:info@eskoud.nl" style="color:#fff">info@eskoud.nl</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer style="background:#fff;color:#4B5B78;border-top:1px solid #D5DDE8;padding:56px 0 40px;font-size:15px">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;gap:32px 64px;justify-content:space-between">
+    <div style="display:grid;gap:10px;max-width:340px">
+      <span style="display:inline-block;justify-self:start"><img src="img/logo.png" alt="Eskoud Koeltechniek" style="height:36px;width:auto;display:block"></span>
+      <span>Eskoud Koeltechniek · André van Es · KvK 82488622</span>
+    </div>
+    <div style="display:grid;gap:8px;align-content:start">
+      <a href="tel:0646866223" style="color:#0A297C;text-decoration:none;font-weight:600">06 - 46866223</a>
+      <a href="mailto:info@eskoud.nl" style="color:#0A297C;text-decoration:none;font-weight:600">info@eskoud.nl</a>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto groot" hidden><button class="lb-x" id="lbx" aria-label="Sluiten">×</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
+<script>
+(function(){
+var top=document.getElementById('kop'),menu=document.getElementById('menu'),burger=document.getElementById('burger');
+function vast(){top.classList.toggle('vast',window.scrollY>10)}vast();addEventListener('scroll',vast,{passive:true});
+burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+// zacht in beeld komen
+var sel='section h2,.svc,.gal figure,#werkwijze li,#merk li,#andre dl>div,#andre img,#erkenningen [style*="border-radius:18px"],section[aria-label] [class="d"],#contact .btn-l';
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return !e.closest('#top')});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+ els.forEach(function(e){var sib=[].slice.call(e.parentNode.children).indexOf(e);e.classList.add('rv');e.style.transitionDelay=Math.min(sib,5)*70+'ms';io.observe(e)});
+ setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},6000);
+}
+// menu: waar ben je
+var links=[].slice.call(menu.querySelectorAll('a')),secs=links.map(function(a){var h=a.getAttribute('href');return h==='#aanvraag'?null:document.querySelector(h)});
+function waar(){var y=scrollY+140,act=-1;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)act=i});links.forEach(function(a,i){a.classList.toggle('actief',i===act)})}
+addEventListener('scroll',waar,{passive:true});waar();
+// formulier (voorbeeld, verstuurt niets)
+var f=document.getElementById('aanvraag'),m=document.getElementById('fmelding');
+f.addEventListener('submit',function(e){e.preventDefault();var ok=true,eerste=null;
+ ['toel','naam','plaats'].forEach(function(id){var el=document.getElementById(id),leeg=!el.value.trim();el.classList.toggle('fout',leeg);if(leeg){ok=false;eerste=eerste||el}});
+ var tel=document.getElementById('tel'),mail=document.getElementById('mail'),geen=!tel.value.trim()&&!mail.value.trim();
+ tel.classList.toggle('fout',geen);mail.classList.toggle('fout',geen);if(geen){ok=false;eerste=eerste||tel}
+ if(!ok){m.textContent='Vul nog even in wat rood is: uw vraag, naam, plaats en een telefoonnummer of e-mailadres.';m.style.color='#C0392B';eerste.focus();return}
+ var naam=document.getElementById('naam').value.trim();
+ f.innerHTML='<div style="text-align:center;padding:28px 6px;animation:op .5s both"><div class="d" style="font-weight:700;font-size:28px;line-height:1.15;color:#0A297C">Bedankt, '+naam.replace(/[<>&]/g,'')+'.</div><p style="margin:14px 0 0;font-size:17px;color:#33415C">Zo ziet de bezoeker het straks na het versturen. Ik bel u zelf terug.</p><p style="margin:18px 0 0"><span class="hl">Dit is een voorbeeld. Er is niets verstuurd.</span></p><p style="margin:22px 0 0"><a href="" id="opnieuw" style="color:#0A297C;font-weight:600">Formulier opnieuw tonen</a></p></div>';
+ document.getElementById('opnieuw').addEventListener('click',function(ev){ev.preventDefault();location.reload()});
+});
+f.addEventListener('input',function(e){e.target.classList.remove('fout')});
+// foto groot
+var lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbcap'),terug=null;
+function dicht(){lb.classList.remove('open');setTimeout(function(){lb.hidden=true},250);if(terug)terug.focus()}
+[].forEach.call(document.querySelectorAll('.gal figure'),function(fg){fg.tabIndex=0;fg.setAttribute('role','button');
+ function open(){var im=fg.querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=fg.querySelector('figcaption').textContent;lb.hidden=false;terug=fg;requestAnimationFrame(function(){lb.classList.add('open')});document.getElementById('lbx').focus()}
+ fg.addEventListener('click',open);fg.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.id==='lbx')dicht()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)dicht()});
+
+// kleur wisselen (voorbeeld: licht of donkerblauw)
+var kb=[].slice.call(document.querySelectorAll('.kleur button'));
+function kleur(k){document.body.classList.toggle('donker',k==='donker');kb.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===k)});try{localStorage.setItem('eskoud-kleur2',k)}catch(e){}}
+kb.forEach(function(b){b.addEventListener('click',function(){kleur(b.getAttribute('data-k'))})});
+try{var k0=localStorage.getItem('eskoud-kleur2');if(k0==='licht')kleur('licht')}catch(e){}
+})();
+
+</script>
+<script>
+(function(){var f=document.getElementById('reviewform');if(!f)return;
+var m=document.getElementById('rmelding'),lijst=document.getElementById('reviewlijst'),geen=document.getElementById('geenreviews'),bh=document.getElementById('beheer'),bl=document.getElementById('beheerlijst'),K='eskoud-reviews',mem=[];
+function lees(){try{var v=JSON.parse(localStorage.getItem(K));if(v&&v.length!==undefined)mem=v}catch(e){}return mem}
+function bewaar(){try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}}
+function el(t,st,tx){var e=document.createElement(t);if(st)e.setAttribute('style',st);if(tx!==undefined)e.textContent=tx;return e}
+function sterren(n){return '\u2605\u2605\u2605\u2605\u2605'.slice(0,n)+'\u2606\u2606\u2606\u2606\u2606'.slice(0,5-n)}
+function kaart(r){var d=el('div','border-top:1px solid #D5DDE8;padding:18px 0');
+ d.appendChild(el('div','color:#0A297C;font-size:18px;letter-spacing:2px',sterren(r.s)));
+ d.appendChild(el('p','margin:8px 0 0;font-size:17px;color:#1B2B4A',r.t));
+ d.appendChild(el('p','margin:8px 0 0;font-size:14px;color:#4B5B78;font-weight:600',r.n+(r.p?', '+r.p:'')));return d}
+function knop(tx,donker,fn){var b=el('button','height:42px;padding:0 18px;border-radius:10px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;'+(donker?'border:0;background:#0A297C;color:#fff':'border:1.5px solid #0A297C;background:#fff;color:#0A297C'),tx);b.type='button';b.addEventListener('click',fn);return b}
+function teken(){lees();lijst.innerHTML='';bl.innerHTML='';var goed=0;
+ mem.forEach(function(r,i){
+  if(r.ok){goed++;lijst.appendChild(kaart(r))}
+  var k=el('div','background:#fff;border:1px solid #E3D9A8;border-radius:14px;padding:6px 22px 20px');k.appendChild(kaart(r));k.firstChild.style.borderTop='0';
+  var rij=el('div','display:flex;flex-wrap:wrap;gap:10px;align-items:center');
+  rij.appendChild(el('span','font-size:14px;font-weight:600;color:#4B5B78;margin-right:6px',r.ok?'Staat op de site':'Wacht op goedkeuring'));
+  if(!r.ok)rij.appendChild(knop('Goedkeuren',true,function(){mem[i].ok=true;bewaar();teken()}));
+  else rij.appendChild(knop('Van de site halen',false,function(){mem[i].ok=false;bewaar();teken()}));
+  rij.appendChild(knop('Weggooien',false,function(){mem.splice(i,1);bewaar();teken()}));
+  k.appendChild(rij);bl.appendChild(k)});
+ if(!mem.length)bl.appendChild(el('p','margin:0;font-size:17px;color:#33415C','Er zijn nog geen reviews binnengekomen. Schrijf er een in het formulier om het te proberen.'));
+ if(geen)geen.style.display=goed?'none':''}
+function toon(){var open=location.hash==='#beheer';bh.hidden=!open;if(open)bh.scrollIntoView()}
+addEventListener('hashchange',toon);
+var start=f.innerHTML;
+function bind(){m=document.getElementById('rmelding')}
+f.addEventListener('submit',function(e){e.preventDefault();var ok=true,eerste=null;
+ ['rnaam','rtekst'].forEach(function(id){var x=document.getElementById(id),leeg=!x.value.trim();x.classList.toggle('fout',leeg);if(leeg){ok=false;eerste=eerste||x}});
+ if(!ok){m.textContent='Vul nog even uw naam en uw review in.';m.style.color='#C0392B';eerste.focus();return}
+ var s=f.querySelector('input[name=rster]:checked');
+ lees();mem.push({n:document.getElementById('rnaam').value.trim(),p:document.getElementById('rplaats').value.trim(),t:document.getElementById('rtekst').value.trim(),s:s?+s.value:5,ok:false});bewaar();teken();
+ f.innerHTML='<div style="text-align:center;padding:24px 6px"><div class="d" style="font-weight:700;font-size:26px;line-height:1.15;color:#0A297C">Bedankt voor uw review.</div><p style="margin:14px 0 0;font-size:17px;color:#33415C">Hij komt op de site nadat ik hem heb gelezen.</p><p style="margin:18px 0 0"><span class="hl">Voorbeeld: er is niets verstuurd. In het echt krijgt André nu een mail met een knop.</span></p><p style="margin:18px 0 0"><a href="#beheer" style="color:#0A297C;font-weight:600">Bekijk wat André dan ziet</a> &nbsp;·&nbsp; <a href="" id="rnieuw" style="color:#0A297C;font-weight:600">Nog een review</a></p></div>';
+ document.getElementById('rnieuw').addEventListener('click',function(ev){ev.preventDefault();f.innerHTML=start;bind()});
+});
+f.addEventListener('input',function(e){e.target.classList.remove('fout')});
+teken();toon();
+})();
+</script>
+</body>
+</html>
