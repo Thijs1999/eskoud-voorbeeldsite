@@ -306,7 +306,7 @@ body.donker .keuze:has(input:checked){background:#E6EAF2}
         <div><div class="d" style="font-weight:700;font-size:21px;line-height:1.2">F-gassencertificaat</div><p style="margin:8px 0 0;font-size:15px;color:#4B5B78"><span class="hl">[Certificaatnummer]</span> · geldig t/m <span class="hl">[datum]</span></p></div>
       </div>
       <div style="background:#fff;border:1px solid #D5DDE8;border-radius:18px;padding:24px;display:grid;gap:16px;align-content:start">
-        <div style="height:88px;border:1.5px dashed #8EA0BD;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0A297C" class="d">[Logo Kiwa]</div>
+        <div style="height:88px;display:flex;align-items:center;justify-content:flex-start"><img src="img/kiwa.svg" alt="Kiwa" style="height:44px;width:auto;display:block"></div>
         <div><div class="d" style="font-weight:700;font-size:21px;line-height:1.2">Kiwa</div><p style="margin:8px 0 0;font-size:15px;color:#4B5B78">Aangesloten bij Kiwa. <span class="hl">[Soort certificaat en nummer]</span></p></div>
       </div>
     </div>
@@ -329,7 +329,6 @@ body.donker .keuze:has(input:checked){background:#E6EAF2}
         <div style="display:grid;gap:8px"><label for="rnaam" style="font-weight:600;font-size:15px">Naam</label><input id="rnaam" type="text" style="height:50px;border:1.5px solid #AEBBD0;border-radius:12px;padding:0 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%"></div>
         <div style="display:grid;gap:8px"><label for="rplaats" style="font-weight:600;font-size:15px">Plaats</label><input id="rplaats" type="text" style="height:50px;border:1.5px solid #AEBBD0;border-radius:12px;padding:0 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%"></div>
       </div>
-      <fieldset style="border:0;margin:0;padding:0;min-width:0"><legend style="font-weight:600;font-size:15px;padding:0;margin-bottom:10px">Hoeveel sterren?</legend><div style="display:flex;flex-wrap:wrap;gap:10px"><label class="keuze"><input type="radio" name="rster" value="1" style="accent-color:#0A297C;width:18px;height:18px;margin:0">1</label><label class="keuze"><input type="radio" name="rster" value="2" style="accent-color:#0A297C;width:18px;height:18px;margin:0">2</label><label class="keuze"><input type="radio" name="rster" value="3" style="accent-color:#0A297C;width:18px;height:18px;margin:0">3</label><label class="keuze"><input type="radio" name="rster" value="4" style="accent-color:#0A297C;width:18px;height:18px;margin:0">4</label><label class="keuze"><input type="radio" name="rster" value="5" checked style="accent-color:#0A297C;width:18px;height:18px;margin:0">5</label></div></fieldset>
       <div style="display:grid;gap:8px"><label for="rtekst" style="font-weight:600;font-size:15px">Uw review</label><textarea id="rtekst" rows="4" style="border:1.5px solid #AEBBD0;border-radius:12px;padding:12px 16px;font:inherit;font-size:16px;box-sizing:border-box;width:100%;resize:vertical"></textarea></div>
       <button type="submit" style="height:54px;border:0;border-radius:12px;background:#0A297C;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer">Plaats review</button>
       <p id="rmelding" style="margin:0;font-size:14px;color:#4B5B78;text-align:center">Uw review komt op de site nadat ik hem heb gelezen.</p>
@@ -430,10 +429,8 @@ var m=document.getElementById('rmelding'),lijst=document.getElementById('reviewl
 function lees(){try{var v=JSON.parse(localStorage.getItem(K));if(v&&v.length!==undefined)mem=v}catch(e){}return mem}
 function bewaar(){try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}}
 function el(t,st,tx){var e=document.createElement(t);if(st)e.setAttribute('style',st);if(tx!==undefined)e.textContent=tx;return e}
-function sterren(n){return '\u2605\u2605\u2605\u2605\u2605'.slice(0,n)+'\u2606\u2606\u2606\u2606\u2606'.slice(0,5-n)}
 function kaart(r){var d=el('div','border-top:1px solid #D5DDE8;padding:18px 0');
- d.appendChild(el('div','color:#0A297C;font-size:18px;letter-spacing:2px',sterren(r.s)));
- d.appendChild(el('p','margin:8px 0 0;font-size:17px;color:#1B2B4A',r.t));
+ d.appendChild(el('p','margin:0;font-size:17px;color:#1B2B4A',r.t));
  d.appendChild(el('p','margin:8px 0 0;font-size:14px;color:#4B5B78;font-weight:600',r.n+(r.p?', '+r.p:'')));return d}
 function knop(tx,donker,fn){var b=el('button','height:42px;padding:0 18px;border-radius:10px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;'+(donker?'border:0;background:#0A297C;color:#fff':'border:1.5px solid #0A297C;background:#fff;color:#0A297C'),tx);b.type='button';b.addEventListener('click',fn);return b}
 function teken(){lees();lijst.innerHTML='';bl.innerHTML='';var goed=0;
@@ -455,8 +452,7 @@ function bind(){m=document.getElementById('rmelding')}
 f.addEventListener('submit',function(e){e.preventDefault();var ok=true,eerste=null;
  ['rnaam','rtekst'].forEach(function(id){var x=document.getElementById(id),leeg=!x.value.trim();x.classList.toggle('fout',leeg);if(leeg){ok=false;eerste=eerste||x}});
  if(!ok){m.textContent='Vul nog even uw naam en uw review in.';m.style.color='#C0392B';eerste.focus();return}
- var s=f.querySelector('input[name=rster]:checked');
- lees();mem.push({n:document.getElementById('rnaam').value.trim(),p:document.getElementById('rplaats').value.trim(),t:document.getElementById('rtekst').value.trim(),s:s?+s.value:5,ok:false});bewaar();teken();
+ lees();mem.push({n:document.getElementById('rnaam').value.trim(),p:document.getElementById('rplaats').value.trim(),t:document.getElementById('rtekst').value.trim(),ok:false});bewaar();teken();
  f.innerHTML='<div style="text-align:center;padding:24px 6px"><div class="d" style="font-weight:700;font-size:26px;line-height:1.15;color:#0A297C">Bedankt voor uw review.</div><p style="margin:14px 0 0;font-size:17px;color:#33415C">Hij komt op de site nadat ik hem heb gelezen.</p><p style="margin:18px 0 0"><span class="hl">Voorbeeld: er is niets verstuurd. In het echt krijgt André nu een mail met een knop.</span></p><p style="margin:18px 0 0"><a href="#beheer" style="color:#0A297C;font-weight:600">Bekijk wat André dan ziet</a> &nbsp;·&nbsp; <a href="" id="rnieuw" style="color:#0A297C;font-weight:600">Nog een review</a></p></div>';
  document.getElementById('rnieuw').addEventListener('click',function(ev){ev.preventDefault();f.innerHTML=start;bind()});
 });
